@@ -1,0 +1,33 @@
+{
+  "feed_id": "ev-stations-local-charging-feed-de-dealer-03",
+  "feed_name": "Local Charging Offer Feed - Germany / Dealer-03 (demo)",
+  "description": "The actual file Qompose's Dynamic Data Feed mechanism resolves to for market_tag=DE, station_code=Dealer-03 (support.navori.com/en/articles/871974-dynamic-data-feeds). Register ONE feed in Data Feed Manager with URL '.../per_station_feeds/feed-[1]-[2].json' - [1] and [2] are positional placeholders, resolved from this player's Variable #1 (market_tag) and Variable #2 (station_code), in that entry order - and one Template bound to its columns. No per-station Template duplication, no Play If / tagging rules needed.",
+  "generated_at": "2026-12-17T12:00:00Z",
+  "items": [
+    {
+      "market_tag": "DE",
+      "station_code": "Dealer-03",
+      "market": "Germany",
+      "language": "de-DE",
+      "kicker": "ULTRA-SCHNELLLADEN · DEUTSCHLAND",
+      "title_line1": "Laden Sie Auf,",
+      "title_line2": "Fahren Sie Weiter",
+      "subtitle": "Hochleistungsladen entlang der Autobahn, lokalisiert für diesen Standort",
+      "price_value": 0.49,
+      "price_currency": "EUR",
+      "price_unit": "kWh",
+      "price_label": "AB 0,49 € / KWH*",
+      "member_label": "AB 0,35 €/KWH MIT MITGLIEDSCHAFT",
+      "energy_badge": "100% ERNEUERBARE ENERGIE",
+      "distance_label": "LADESTATIONEN ALLE 120 KM",
+      "price_per_minute": 0.0,
+      "blocking_fee_per_minute": 0.1,
+      "blocking_fee_grace_minutes": 45,
+      "session_fee": 0.0,
+      "subscription_fee": 11.99,
+      "price_info_text": "Blockiergebühr nach 45 Min. Standzeit",
+      "price_valid_until": "2026-12-17T18:00:00Z",
+      "fallback_label": "Preis wird aktualisiert – Standardtarif wird angezeigt"
+    }
+  ]
+}

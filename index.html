@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EV Stations local charging offer feed — demo</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 780px; margin: 60px auto; padding: 0 24px; color: #13202c; line-height: 1.6; }
+  h1 { font-size: 20px; font-weight: 600; }
+  h2 { font-size: 16px; font-weight: 600; margin-top: 32px; }
+  code { background: #f1efe8; padding: 2px 6px; border-radius: 4px; }
+  a { color: #073B36; }
+  table { border-collapse: collapse; width: 100%; margin-top: 16px; font-size: 13px; }
+  td, th { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+  .note { color: #6f6f6f; font-size: 13px; margin-top: 24px; }
+  .mechanism { background: #eef7f4; border-left: 3px solid #073B36; padding: 14px 18px; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <h1>EV Stations local charging offer feed — Qompose Dynamic Data Feed demo</h1>
+  <p>Sample external JSON feeds for a multi-country EV charging station network — Approach 1: the Data Feed Manager's <strong>Dynamic Data Feed</strong> mechanism (<a href="https://support.navori.com/en/articles/871974-dynamic-data-feeds">support.navori.com/en/articles/871974-dynamic-data-feeds</a>). One Template and one feed registration serve every station; each player resolves its own content from two of its own Player Variables substituted into the feed URL. Navori does not perform the translation — it displays correctly-supplied content, localized per player.</p>
+
+  <div class="mechanism">
+    <strong>How it's actually wired — resolved per charging station, not just per country:</strong>
+    <ol>
+      <li>In Data Feed Manager, register one feed with URL <code>.../per_station_feeds/feed-[1]-[2].json</code> — <code>[1]</code> and <code>[2]</code> are positional placeholders, resolved from each player's first and second Variable.</li>
+      <li>Bind the Template's zones to that feed's columns, once.</li>
+      <li>On each player (Player Properties → Variable), add <strong>two</strong> Variables in this order: #1 with Key <code>market_tag</code> (value <code>DE</code>, <code>FR</code>, or <code>NL</code>), then #2 with Key <code>station_code</code> (value matching that player's own charging station, e.g. <code>Dealer-03</code>, <code>Station-04</code>, <code>Station-01</code>, <code>Station-02</code>).</li>
+      <li>The player resolves and loads its own file automatically — e.g. Variable #1 = <code>NL</code>, #2 = <code>Station-01</code> loads <code>feed-NL-Station-01.json</code>. No per-station Template duplication, no filter/tagging logic.</li>
+    </ol>
+    <p>The same two reused Variables also resolve the second feed below, and are read by name (<code>market_tag</code>, <code>station_code</code>) by the Approach 2 HTML5 app — see <a href="html5-app.html"><code>html5-app.html</code></a>, which also renders a visible station-id line ("DE · DEALER-03" style) straight from these two variables.</p>
+  </div>
+
+  <h2>Pricing feed — the files actually fetched, one per charging station</h2>
+  <p>Feed URL to register: <code>per_station_feeds/feed-[1]-[2].json</code> — resolves to one of:</p>
+  <table>
+    <tr><th>Resolved file</th><th>market</th><th>station</th><th>price_label</th><th>fee structure</th></tr>
+    <tr><td><a href="per_station_feeds/feed-DE-Dealer-03.json">feed-DE-Dealer-03.json</a></td><td>Germany</td><td>Dealer-03</td><td>AB 0,49 € / KWH*</td><td>Blocking fee after 45 min</td></tr>
+    <tr><td><a href="per_station_feeds/feed-FR-Station-04.json">feed-FR-Station-04.json</a></td><td>France</td><td>Station-04</td><td>À PARTIR DE 0,47 € / KWH*</td><td>Blocking fee after 40 min</td></tr>
+    <tr><td><a href="per_station_feeds/feed-NL-Station-01.json">feed-NL-Station-01.json</a></td><td>Netherlands</td><td>Station-01</td><td>VANAF € 0,45 / KWH*</td><td>Blocking fee after 30 min</td></tr>
+    <tr><td><a href="per_station_feeds/feed-NL-Station-02.json">feed-NL-Station-02.json</a></td><td>Netherlands</td><td>Station-02</td><td>VANAF € 0,43 / KWH*</td><td>Blocking fee after 30 min</td></tr>
+  </table>
+  <p class="note">Station-01 and Station-02 are both Netherlands — same language, same currency formatting — but carry different prices and (see below) different live availability, deliberately, to prove this resolves per physical charging station rather than per country. Each station also carries price_per_minute, session_fee, subscription_fee, a free-text price_info_text caveat, and a price_valid_until timestamp. A human-readable copy of all four stations together is at <a href="feed.json"><code>feed.json</code></a> — that combined file is reference-only, not what Qompose fetches.</p>
+
+  <h2>Charger availability feed (second, independent feed)</h2>
+  <p>Feed URL to register: <code>per_station_feeds/availability-[1]-[2].json</code>, reusing the same two player Variables.</p>
+  <table>
+    <tr><th>Station</th><th>total</th><th>available</th><th>on-screen</th></tr>
+    <tr><td>Dealer-03 (DE)</td><td>8</td><td>5</td><td>"5 von 8 Ladepunkten frei"</td></tr>
+    <tr><td>Station-04 (FR)</td><td>6</td><td>2</td><td>"2 bornes libres sur 6"</td></tr>
+    <tr><td>Station-01 (NL)</td><td>6</td><td>0</td><td>rule-based message: "Geen laadpunten op dit moment vrij"</td></tr>
+    <tr><td>Station-02 (NL)</td><td>4</td><td>3</td><td>"3 van 4 laadpunten vrij"</td></tr>
+  </table>
+  <p class="note">Combined reference copy: <a href="availability-feed.json"><code>availability-feed.json</code></a>.</p>
+
+  <h2>Stale-price fallback</h2>
+  <p>The HTML5 app (<a href="html5-app.html"><code>html5-app.html</code></a>) includes a demo-only "simulate stale price" toggle (visible with <code>?debug=1</code>, or force it with <code>&amp;stale=1</code>) standing in for the platform behaviour once a price record passes its agreed validity threshold: the price is hidden and fallback content plays until a fresh value arrives, rather than ever showing a stale price.</p>
+
+  <p class="note">Generic placeholder data, no customer branding.</p>
+</body>
+</html>

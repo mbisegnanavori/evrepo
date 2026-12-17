@@ -1,0 +1,33 @@
+{
+  "feed_id": "ev-stations-local-charging-feed-fr-station-04",
+  "feed_name": "Local Charging Offer Feed - France / Station-04 (demo)",
+  "description": "The actual file Qompose's Dynamic Data Feed mechanism resolves to for market_tag=FR, station_code=Station-04 (support.navori.com/en/articles/871974-dynamic-data-feeds). Register ONE feed in Data Feed Manager with URL '.../per_station_feeds/feed-[1]-[2].json' - [1] and [2] are positional placeholders, resolved from this player's Variable #1 (market_tag) and Variable #2 (station_code), in that entry order - and one Template bound to its columns. No per-station Template duplication, no Play If / tagging rules needed.",
+  "generated_at": "2026-12-17T12:00:00Z",
+  "items": [
+    {
+      "market_tag": "FR",
+      "station_code": "Station-04",
+      "market": "France",
+      "language": "fr-FR",
+      "kicker": "RECHARGE ULTRA-RAPIDE · FRANCE",
+      "title_line1": "Rechargez,",
+      "title_line2": "Repartez",
+      "subtitle": "Recharge haute puissance sur l'autoroute, localisée pour ce site",
+      "price_value": 0.47,
+      "price_currency": "EUR",
+      "price_unit": "kWh",
+      "price_label": "À PARTIR DE 0,47 € / KWH*",
+      "member_label": "DÈS 0,33 €/KWH AVEC ABONNEMENT",
+      "energy_badge": "100% ÉNERGIE RENOUVELABLE",
+      "distance_label": "BORNES TOUS LES 130 KM",
+      "price_per_minute": 0.0,
+      "blocking_fee_per_minute": 0.12,
+      "blocking_fee_grace_minutes": 40,
+      "session_fee": 0.0,
+      "subscription_fee": 11.99,
+      "price_info_text": "Frais d'immobilisation après 40 min",
+      "price_valid_until": "2026-12-17T18:00:00Z",
+      "fallback_label": "Mise à jour du tarif en cours – tarif standard affiché"
+    }
+  ]
+}

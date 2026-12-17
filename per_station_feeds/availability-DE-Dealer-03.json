@@ -1,0 +1,19 @@
+{
+  "feed_id": "ev-stations-charger-availability-feed-de-dealer-03",
+  "feed_name": "Charger Availability Feed - Germany / Dealer-03 (demo)",
+  "description": "The actual file Qompose's Dynamic Data Feed mechanism resolves to for market_tag=DE, station_code=Dealer-03. Register as a SECOND feed with URL '.../per_station_feeds/availability-[1]-[2].json', reusing the same two player Variables already set for the pricing feed.",
+  "generated_at": "2026-12-17T12:00:00Z",
+  "items": [
+    {
+      "market_tag": "DE",
+      "station_code": "Dealer-03",
+      "chargers_total": 8,
+      "chargers_available": 5,
+      "chargers_occupied": 3,
+      "chargers_out_of_service": 0,
+      "status_message": null,
+      "available_label_template": "{available} von {total} Ladepunkten frei",
+      "updated_at": "2026-12-17T12:00:00Z"
+    }
+  ]
+}

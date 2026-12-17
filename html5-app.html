@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Local charging offer - HTML5 app (client-side resolution)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden;
+               font-family: Arial, 'DejaVu Sans', sans-serif; background: #073B36; }
+  #stage { position: relative; width: 1920px; height: 1080px;
+           background: linear-gradient(135deg, #073B36 0%, #0A2A28 100%); color: #fff; }
+  .bar-top, .bar-bottom { position: absolute; left: 0; width: 1920px; background: #fff; }
+  .bar-top { top: 0; height: 14px; }
+  .bar-bottom { bottom: 0; height: 80px; }
+  .badge { position: absolute; top: 36px; right: 100px; width: 68px; height: 68px; border-radius: 50%;
+           background: #073B36; border: 2px solid #8CE000; color: #8CE000; font-size: 34px; font-weight: bold;
+           display: flex; align-items: center; justify-content: center; }
+  .station-id { position: absolute; left: 140px; top: 254px; font-size: 18px; font-weight: bold;
+                letter-spacing: 1.2px; color: #BFF4E0; }
+  .station-id .sep { color: #8CE000; margin: 0 10px; }
+  .kicker { position: absolute; left: 140px; top: 298px; font-size: 20px; font-weight: bold;
+            letter-spacing: 1.6px; color: #8CE000; }
+  .title { position: absolute; left: 140px; top: 330px; font-size: 62px; font-weight: bold; color: #fff;
+           line-height: 1.3; }
+  .subtitle { position: absolute; left: 140px; top: 538px; font-size: 28px; color: #BFF4E0; }
+  .offer-box { position: absolute; left: 140px; top: 592px; width: 660px; height: 92px;
+               border: 3px solid #8CE000; display: flex; align-items: center; }
+  .offer-box.is-fallback { border-color: #FFC247; }
+  .offer-box .stripe { position: absolute; left: 0; top: 0; width: 9px; height: 100%; background: #8CE000; }
+  .offer-box.is-fallback .stripe { background: #FFC247; }
+  .offer-box .label { margin-left: 30px; font-size: 28px; font-weight: bold; color: #fff; }
+  .member-label { position: absolute; left: 140px; top: 700px; font-size: 18px; color: #8CE000; font-weight: bold; }
+  .energy-badge { position: absolute; left: 140px; top: 740px; font-size: 15px; color: #BFF4E0;
+                  letter-spacing: 1px; }
+  .fee-info-line { position: absolute; left: 140px; top: 778px; font-size: 15px; color: #BFF4E0; opacity: 0.85; }
+  .availability-line { position: absolute; left: 140px; top: 808px; font-size: 17px; color: #fff; font-weight: bold; }
+  .availability-line .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+                            background: #8CE000; margin-right: 10px; }
+  .availability-line.is-empty .dot { background: #FFC247; }
+  .distance-label { position: absolute; right: 140px; bottom: 120px; font-size: 16px; color: #BFF4E0;
+                     text-align: right; }
+  .footer-text { position: absolute; left: 60px; bottom: 28px; font-family: 'DejaVu Sans Mono', monospace;
+                 font-size: 17px; color: #073B36; opacity: 0.85; }
+  .resolve-note { position: absolute; left: 140px; top: 200px; font-size: 14px; color: #BFF4E0;
+                  font-family: 'DejaVu Sans Mono', monospace; }
+  .stale-note { position: absolute; left: 140px; top: 222px; font-size: 14px; color: #FFC247;
+                font-family: 'DejaVu Sans Mono', monospace; }
+
+  /* demo-only controls - not part of the live player output, hidden if ?chrome=0 */
+  #demo-controls { display: none; position: fixed; top: 12px; left: 12px; z-index: 10;
+                   background: rgba(255,255,255,0.95); border-radius: 8px; padding: 10px 14px;
+                   font-family: Arial, sans-serif; font-size: 13px; color: #13202c;
+                   box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+  #demo-controls select { font-size: 13px; padding: 2px 4px; }
+  #demo-controls .label { font-weight: bold; margin-right: 6px; }
+  #demo-controls .row { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div id="demo-controls">
+  <span class="label">Simulated player variables (market_tag + station_code):</span>
+  <select id="stationPicker"></select>
+  <div class="row">
+    <label><input type="checkbox" id="staleToggle"> Simulate stale price (fallback state)</label>
+  </div>
+</div>
+
+<div id="stage"></div>
+
+<script>
+// ---------------------------------------------------------------------
+// HTML5 app, client-side locale + station resolution for EV charging
+// station digital signage screens.
+//
+// CONFIRMED mechanism (Navori's own Player SDK, documented): a Qompose/QL
+// HTML5-app zone runs inside the player's own HTML5 engine, which exposes
+// window.parent.PlayerSDK to the page. PlayerSDK.getPlayerVariables()
+// returns the player's current Player Variables as an array of
+// {Index, Key, Value} - the same variables set in Player Properties ->
+// Variable and read by Dynamic Data Feeds. That's a direct, documented
+// read of player state from inside an HTML5 app zone, not an assumption.
+//
+// TWO player variables drive this screen, same pair used by Approach 1's
+// Dynamic Data Feed URL (support.navori.com/en/articles/871974-dynamic-data-feeds):
+//   Variable #1, Key "market_tag"   -> country: DE / FR / NL
+//   Variable #2, Key "station_code" -> this screen's own charging station,
+//                                      e.g. "Dealer-03", "Station-01"
+// market_tag selects localized COPY (language, kicker, title, subtitle,
+// energy badge, distance line) from MARKET_COPY. station_code selects the
+// OPERATIONAL data (price, fees, live availability) from STATIONS - two
+// stations can share a market_tag (see NL's Station-01 and Station-02)
+// while showing different prices and different live availability, proving
+// resolution happens per charging station, not just per country.
+//
+// Default state: with no "station_code" Player Variable set at all, this
+// renders generic English master content ("DEFAULT" below), not any one
+// station's localised copy or pricing.
+//
+// Preview fallback: this sandbox can't run inside an actual Qompose
+// player, so when PlayerSDK isn't present it falls back to
+// ?market_tag=..&station_code=.. URL parameters (default DEFAULT/"").
+// The on-screen picker is HIDDEN BY DEFAULT and only shows with ?debug=1.
+// ---------------------------------------------------------------------
+
+const MARKET_COPY = {
+  DE: { market: "Germany", language: "de-DE",
+        kicker: "ULTRA-SCHNELLLADEN · DEUTSCHLAND",
+        title_line1: "Laden Sie Auf,", title_line2: "Fahren Sie Weiter",
+        subtitle: "Hochleistungsladen entlang der Autobahn, lokalisiert für diesen Standort",
+        energy_badge: "100% ERNEUERBARE ENERGIE", distance_label: "LADESTATIONEN ALLE 120 KM" },
+  FR: { market: "France", language: "fr-FR",
+        kicker: "RECHARGE ULTRA-RAPIDE · FRANCE",
+        title_line1: "Rechargez,", title_line2: "Repartez",
+        subtitle: "Recharge haute puissance sur l'autoroute, localisée pour ce site",
+        energy_badge: "100% ÉNERGIE RENOUVELABLE", distance_label: "BORNES TOUS LES 130 KM" },
+  NL: { market: "Netherlands", language: "nl-NL",
+        kicker: "ULTRASNEL LADEN · NEDERLAND",
+        title_line1: "Laad Op,", title_line2: "Rij Verder",
+        subtitle: "Snelladen langs de snelweg, gelokaliseerd voor dit station",
+        energy_badge: "100% DUURZAME ENERGIE", distance_label: "LAADPUNTEN ELKE 110 KM" },
+};
+
+// Keyed by station_code - two NL stations deliberately differ in price and
+// availability despite sharing market_tag "NL".
+const STATIONS = {
+  "Dealer-03": { market_tag: "DE",
+    price_label: "AB 0,49 € / KWH*", member_label: "AB 0,35 €/KWH MIT MITGLIEDSCHAFT",
+    fee_info_text: "Blockiergebühr nach 45 Min. Standzeit",
+    fallback_label: "Preis wird aktualisiert – Standardtarif wird angezeigt",
+    total: 8, available: 5, status_message: null, label: "{available} von {total} Ladepunkten frei" },
+  "Station-04": { market_tag: "FR",
+    price_label: "À PARTIR DE 0,47 € / KWH*", member_label: "DÈS 0,33 €/KWH AVEC ABONNEMENT",
+    fee_info_text: "Frais d'immobilisation après 40 min",
+    fallback_label: "Mise à jour du tarif en cours – tarif standard affiché",
+    total: 6, available: 2, status_message: null, label: "{available} bornes libres sur {total}" },
+  "Station-01": { market_tag: "NL",
+    price_label: "VANAF € 0,45 / KWH*", member_label: "VANAF € 0,32/KWH MET LIDMAATSCHAP",
+    fee_info_text: "Blokkeertarief na 30 min",
+    fallback_label: "Tarief wordt bijgewerkt – standaardtarief wordt getoond",
+    total: 6, available: 0, status_message: "Geen laadpunten op dit moment vrij",
+    label: "{available} van {total} laadpunten vrij" },
+  "Station-02": { market_tag: "NL",
+    price_label: "VANAF € 0,43 / KWH*", member_label: "VANAF € 0,30/KWH MET LIDMAATSCHAP",
+    fee_info_text: "Blokkeertarief na 30 min",
+    fallback_label: "Tarief wordt bijgewerkt – standaardtarief wordt getoond",
+    total: 4, available: 3, status_message: null, label: "{available} van {total} laadpunten vrij" },
+};
+
+function getPlayerVariable(name, fallback) {
+  try {
+    const sdk = window.parent && window.parent.PlayerSDK;
+    if (sdk && typeof sdk.getPlayerVariables === "function") {
+      const vars = sdk.getPlayerVariables() || [];
+      const hit = vars.find(v => v.Key === name);
+      if (hit) return { value: hit.Value, source: "PlayerSDK" };
+    }
+  } catch (e) {
+    // window.parent may be cross-origin or PlayerSDK not injected yet -
+    // fall through to the preview fallback below.
+  }
+  const params = new URLSearchParams(window.location.search);
+  return { value: params.get(name) || fallback, source: "url-param (preview)" };
+}
+
+function availabilityHtml(station) {
+  if (!station) return "";
+  const isEmpty = station.available === 0;
+  const text = station.status_message ? station.status_message
+                                       : station.label.replace("{available}", station.available).replace("{total}", station.total);
+  return `<div class="availability-line${isEmpty ? " is-empty" : ""}"><span class="dot"></span>${text}</div>`;
+}
+
+function render(stationCode, marketTagRaw, source, simulateStale) {
+  const station = STATIONS[stationCode] || null;
+  const marketTag = station ? station.market_tag : (marketTagRaw || "");
+  const copy = MARKET_COPY[marketTag] || null;
+  const hasStation = !!station;
+  const stage = document.getElementById("stage");
+
+  const staleNote = (simulateStale && hasStation)
+    ? `<div class="stale-note">SIMULATED: stale price past validity threshold — fallback content shown, ops alert raised</div>`
+    : "";
+
+  const stationIdHtml = hasStation
+    ? `<div class="station-id">${marketTag}<span class="sep">·</span>${stationCode.toUpperCase()}</div>`
+    : "";
+
+  const kicker = copy ? copy.kicker : "MASTER CONTENT · NO STATION ASSIGNED";
+  const title1 = copy ? copy.title_line1 : "One Template,";
+  const title2 = copy ? copy.title_line2 : "Every Station";
+  const subtitle = copy ? copy.subtitle : "Generic English content until a station is assigned to this screen";
+  const energyBadge = copy ? copy.energy_badge : "";
+  const distanceLabel = copy ? copy.distance_label : "";
+
+  const offerLabel = !hasStation ? "PRICING SET PER STATION"
+                    : (simulateStale ? station.fallback_label : station.price_label);
+  const offerClass = (simulateStale && hasStation) ? "offer-box is-fallback" : "offer-box";
+
+  const memberLabel = (!hasStation || simulateStale) ? "" : station.member_label;
+  const feeInfo = (!hasStation || simulateStale) ? "" : station.fee_info_text;
+  const availability = (!hasStation || simulateStale) ? "" : availabilityHtml(station);
+
+  stage.innerHTML = `
+    <div class="bar-top"></div>
+    <div class="badge">E</div>
+    <div class="resolve-note">resolved client-side (${source}) from player variables market_tag=${marketTag || "(none)"}, station_code=${stationCode || "(none)"}</div>
+    ${staleNote}
+    ${stationIdHtml}
+    <div class="kicker">${kicker}</div>
+    <div class="title">${title1}<br>${title2}</div>
+    <div class="subtitle">${subtitle}</div>
+    <div class="${offerClass}"><div class="stripe"></div><div class="label">${offerLabel}</div></div>
+    <div class="member-label">${memberLabel}</div>
+    <div class="energy-badge">${energyBadge}</div>
+    <div class="fee-info-line">${feeInfo}</div>
+    ${availability}
+    <div class="distance-label">${distanceLabel}</div>
+    <div class="bar-bottom"></div>
+    <div class="footer-text">html5-app - generic placeholder, no customer branding</div>
+  `;
+}
+
+const resolvedStation = getPlayerVariable("station_code", "");
+const resolvedMarket = getPlayerVariable("market_tag", "");
+const initialStation = resolvedStation.value;
+
+const picker = document.getElementById("stationPicker");
+const staleToggle = document.getElementById("staleToggle");
+
+const pickerOptions = [{ code: "", label: "DEFAULT (no station assigned)" }]
+  .concat(Object.keys(STATIONS).map(code => ({ code, label: `${code} (${STATIONS[code].market_tag})` })));
+pickerOptions.forEach(opt => {
+  const el = document.createElement("option");
+  el.value = opt.code;
+  el.textContent = opt.label;
+  if (opt.code === initialStation) el.selected = true;
+  picker.appendChild(el);
+});
+picker.addEventListener("change", () => render(picker.value, null, "dropdown (preview)", staleToggle.checked));
+staleToggle.addEventListener("change", () => render(picker.value, null, "dropdown (preview)", staleToggle.checked));
+
+if (new URLSearchParams(window.location.search).get("debug") === "1") {
+  document.getElementById("demo-controls").style.display = "block";
+}
+
+const initialStale = new URLSearchParams(window.location.search).get("stale") === "1";
+staleToggle.checked = initialStale;
+render(initialStation, resolvedMarket.value, resolvedStation.source, initialStale);
+</script>
+</body>
+</html>
