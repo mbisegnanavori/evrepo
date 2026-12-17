@@ -1,0 +1,21 @@
+{
+  "feed_id": "ev-stations-charger-availability-feed-nl-station-02-en",
+  "feed_name": "Charger Availability Feed - Netherlands / Station-02 / EN (demo)",
+  "description": "The actual file Qompose's Dynamic Data Feed mechanism resolves to for market_tag=NL, station_code=Station-02, display_language=<LOCAL|EN>. Register as a SECOND feed with URL '.../per_station_feeds/availability-[1]-[2]-[3].json', reusing the same three player Variables already set for the pricing feed. Bind your Template's bottom availability zone to this feed's 'availability_display' column - it's already the final, localized, ready-to-show string (either the rule-based message or the filled-in count), not a template with placeholders still in it.",
+  "generated_at": "2026-12-17T12:00:00Z",
+  "items": [
+    {
+      "market_tag": "NL",
+      "station_code": "Station-02",
+      "display_language": "EN",
+      "chargers_total": 4,
+      "chargers_available": 3,
+      "chargers_occupied": 1,
+      "chargers_out_of_service": 0,
+      "availability_display": "3 of 4 chargers available",
+      "status_message": null,
+      "available_label_template": "{available} of {total} chargers available",
+      "updated_at": "2026-12-17T12:00:00Z"
+    }
+  ]
+}

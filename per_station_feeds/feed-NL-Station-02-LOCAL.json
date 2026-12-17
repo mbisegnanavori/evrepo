@@ -1,0 +1,34 @@
+{
+  "feed_id": "ev-stations-local-charging-feed-nl-station-02-local",
+  "feed_name": "Local Charging Offer Feed - Netherlands / Station-02 / LOCAL (demo)",
+  "description": "The actual file Qompose's Dynamic Data Feed mechanism resolves to for market_tag=NL, station_code=Station-02, display_language=<LOCAL|EN> (support.navori.com/en/articles/871974-dynamic-data-feeds). Register ONE feed in Data Feed Manager with URL '.../per_station_feeds/feed-[1]-[2]-[3].json' - [1], [2] and [3] are positional placeholders, resolved from this player's Variable #1 (market_tag), Variable #2 (station_code) and Variable #3 (display_language), in that entry order - and one Template bound to its columns. No per-station Template duplication, no Play If / tagging rules needed.",
+  "generated_at": "2026-12-17T12:00:00Z",
+  "items": [
+    {
+      "market_tag": "NL",
+      "station_code": "Station-02",
+      "display_language": "LOCAL",
+      "market": "Netherlands",
+      "language": "nl-NL",
+      "kicker": "ULTRASNEL LADEN · NEDERLAND",
+      "title_line1": "Laad Op,",
+      "title_line2": "Rij Verder",
+      "subtitle": "Snelladen langs de snelweg, gelokaliseerd voor dit station",
+      "price_value": 0.43,
+      "price_currency": "EUR",
+      "price_unit": "kWh",
+      "price_label": "VANAF € 0,43 / KWH*",
+      "member_label": "VANAF € 0,30/KWH MET LIDMAATSCHAP",
+      "energy_badge": "100% DUURZAME ENERGIE",
+      "distance_label": "LAADPUNTEN ELKE 110 KM",
+      "price_per_minute": 0.0,
+      "blocking_fee_per_minute": 0.08,
+      "blocking_fee_grace_minutes": 30,
+      "session_fee": 0.0,
+      "subscription_fee": 9.99,
+      "price_info_text": "Blokkeertarief na 30 min",
+      "price_valid_until": "2026-12-17T18:00:00Z",
+      "fallback_label": "Tarief wordt bijgewerkt – standaardtarief wordt getoond"
+    }
+  ]
+}
