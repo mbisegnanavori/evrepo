@@ -1,0 +1,32 @@
+{
+  "_comment": "EV Stations demo - single consolidated charger-status feed for availability-app-v1.html. ONE station for the whole demo (no per-market/per-station split) - only 'LOCAL' vs 'EN' varies, driven by the display_language Player Variable. Edit chargers[].status / status_label / availability_display here and push the commit to update every player reading this file - no re-upload of the HTML needed.",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "languages": {
+    "EN": {
+      "availability_display": "5 of 8 chargers available",
+      "chargers": [
+        {"charger_id": 1, "status": "occupied", "status_label": "IN USE", "charger_label": "CHARGER 1"},
+        {"charger_id": 2, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 2"},
+        {"charger_id": 3, "status": "occupied", "status_label": "IN USE", "charger_label": "CHARGER 3"},
+        {"charger_id": 4, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 4"},
+        {"charger_id": 5, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 5"},
+        {"charger_id": 6, "status": "occupied", "status_label": "IN USE", "charger_label": "CHARGER 6"},
+        {"charger_id": 7, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 7"},
+        {"charger_id": 8, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 8"}
+      ]
+    },
+    "LOCAL": {
+      "availability_display": "5 von 8 Ladepunkten frei",
+      "chargers": [
+        {"charger_id": 1, "status": "occupied", "status_label": "BELEGT", "charger_label": "LADEPUNKT 1"},
+        {"charger_id": 2, "status": "available", "status_label": "FREI", "charger_label": "LADEPUNKT 2"},
+        {"charger_id": 3, "status": "occupied", "status_label": "BELEGT", "charger_label": "LADEPUNKT 3"},
+        {"charger_id": 4, "status": "available", "status_label": "FREI", "charger_label": "LADEPUNKT 4"},
+        {"charger_id": 5, "status": "available", "status_label": "FREI", "charger_label": "LADEPUNKT 5"},
+        {"charger_id": 6, "status": "occupied", "status_label": "BELEGT", "charger_label": "LADEPUNKT 6"},
+        {"charger_id": 7, "status": "available", "status_label": "FREI", "charger_label": "LADEPUNKT 7"},
+        {"charger_id": 8, "status": "available", "status_label": "FREI", "charger_label": "LADEPUNKT 8"}
+      ]
+    }
+  }
+}
