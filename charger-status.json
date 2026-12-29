@@ -10,7 +10,7 @@
             {
               "charger_id": 1,
               "status": "available",
-              "status_label": "IN USE",
+              "status_label": "AVAILABLE",
               "charger_label": "CHARGER 1"
             },
             {
