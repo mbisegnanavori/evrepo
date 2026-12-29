@@ -12,7 +12,7 @@
         {"charger_id": 5, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 5"},
         {"charger_id": 6, "status": "occupied", "status_label": "IN USE", "charger_label": "CHARGER 6"},
         {"charger_id": 7, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 7"},
-        {"charger_id": 8, "status": "available", "status_label": "AVAILABLE", "charger_label": "CHARGER 8"}
+        {"charger_id": 8, "status": "occupied", "status_label": "IN USE", "charger_label": "CHARGER 8"}
       ]
     },
     "LOCAL": {
