@@ -1,0 +1,348 @@
+{
+  "_comment": "EV Stations demo - single consolidated charger-status feed for availability-app-v1.html. Edit chargers[].status / status_label / availability_display here and push the commit to update every player reading this file - no re-upload of the HTML needed.",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "stations": {
+    "DE": {
+      "Dealer-03": {
+        "EN": {
+          "availability_display": "5 of 8 chargers available",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 4"
+            },
+            {
+              "charger_id": 5,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 5"
+            },
+            {
+              "charger_id": 6,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 6"
+            },
+            {
+              "charger_id": 7,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 7"
+            },
+            {
+              "charger_id": 8,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 8"
+            }
+          ]
+        },
+        "LOCAL": {
+          "availability_display": "5 von 8 Ladepunkten frei",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "BELEGT",
+              "charger_label": "LADEPUNKT 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "available",
+              "status_label": "FREI",
+              "charger_label": "LADEPUNKT 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "occupied",
+              "status_label": "BELEGT",
+              "charger_label": "LADEPUNKT 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "available",
+              "status_label": "FREI",
+              "charger_label": "LADEPUNKT 4"
+            },
+            {
+              "charger_id": 5,
+              "status": "available",
+              "status_label": "FREI",
+              "charger_label": "LADEPUNKT 5"
+            },
+            {
+              "charger_id": 6,
+              "status": "occupied",
+              "status_label": "BELEGT",
+              "charger_label": "LADEPUNKT 6"
+            },
+            {
+              "charger_id": 7,
+              "status": "available",
+              "status_label": "FREI",
+              "charger_label": "LADEPUNKT 7"
+            },
+            {
+              "charger_id": 8,
+              "status": "available",
+              "status_label": "FREI",
+              "charger_label": "LADEPUNKT 8"
+            }
+          ]
+        }
+      }
+    },
+    "FR": {
+      "Station-04": {
+        "EN": {
+          "availability_display": "2 of 6 chargers available",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 4"
+            },
+            {
+              "charger_id": 5,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 5"
+            },
+            {
+              "charger_id": 6,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 6"
+            }
+          ]
+        },
+        "LOCAL": {
+          "availability_display": "2 bornes libres sur 6",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "OCCUPÉE",
+              "charger_label": "BORNE 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "occupied",
+              "status_label": "OCCUPÉE",
+              "charger_label": "BORNE 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "available",
+              "status_label": "LIBRE",
+              "charger_label": "BORNE 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "occupied",
+              "status_label": "OCCUPÉE",
+              "charger_label": "BORNE 4"
+            },
+            {
+              "charger_id": 5,
+              "status": "occupied",
+              "status_label": "OCCUPÉE",
+              "charger_label": "BORNE 5"
+            },
+            {
+              "charger_id": 6,
+              "status": "available",
+              "status_label": "LIBRE",
+              "charger_label": "BORNE 6"
+            }
+          ]
+        }
+      }
+    },
+    "NL": {
+      "Station-01": {
+        "EN": {
+          "availability_display": "No chargers currently available",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 4"
+            },
+            {
+              "charger_id": 5,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 5"
+            },
+            {
+              "charger_id": 6,
+              "status": "out_of_service",
+              "status_label": "OUT OF SERVICE",
+              "charger_label": "CHARGER 6"
+            }
+          ]
+        },
+        "LOCAL": {
+          "availability_display": "Geen laadpunten op dit moment vrij",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "BEZET",
+              "charger_label": "LAADPUNT 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "occupied",
+              "status_label": "BEZET",
+              "charger_label": "LAADPUNT 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "occupied",
+              "status_label": "BEZET",
+              "charger_label": "LAADPUNT 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "occupied",
+              "status_label": "BEZET",
+              "charger_label": "LAADPUNT 4"
+            },
+            {
+              "charger_id": 5,
+              "status": "occupied",
+              "status_label": "BEZET",
+              "charger_label": "LAADPUNT 5"
+            },
+            {
+              "charger_id": 6,
+              "status": "out_of_service",
+              "status_label": "BUITEN GEBRUIK",
+              "charger_label": "LAADPUNT 6"
+            }
+          ]
+        }
+      },
+      "Station-02": {
+        "EN": {
+          "availability_display": "3 of 4 chargers available",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "IN USE",
+              "charger_label": "CHARGER 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "available",
+              "status_label": "AVAILABLE",
+              "charger_label": "CHARGER 4"
+            }
+          ]
+        },
+        "LOCAL": {
+          "availability_display": "3 van 4 laadpunten vrij",
+          "chargers": [
+            {
+              "charger_id": 1,
+              "status": "occupied",
+              "status_label": "BEZET",
+              "charger_label": "LAADPUNT 1"
+            },
+            {
+              "charger_id": 2,
+              "status": "available",
+              "status_label": "VRIJ",
+              "charger_label": "LAADPUNT 2"
+            },
+            {
+              "charger_id": 3,
+              "status": "available",
+              "status_label": "VRIJ",
+              "charger_label": "LAADPUNT 3"
+            },
+            {
+              "charger_id": 4,
+              "status": "available",
+              "status_label": "VRIJ",
+              "charger_label": "LAADPUNT 4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
