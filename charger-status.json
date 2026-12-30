@@ -1,96 +1,56 @@
 {
-  "_comment": "EV Stations demo - single consolidated charger-status feed for availability-app-v1.html. ONE station for the whole demo (no per-market/per-station split) - only 'LOCAL' vs 'EN' varies, driven by the display_language Player Variable. Only edit chargers[].status (\"available\" or \"occupied\") and availability_display here and push the commit - status_label is no longer stored here, the app derives the displayed word from status itself, so there is nothing to keep in sync.",
-  "updated_at": "2026-12-29T00:00:00Z",
-  "languages": {
-    "EN": {
-      "availability_display": "5 of 8 chargers available",
-      "chargers": [
-        {
-          "charger_id": 1,
-          "status": "available",
-          "charger_label": "CHARGER 1"
-        },
-        {
-          "charger_id": 2,
-          "status": "available",
-          "charger_label": "CHARGER 2"
-        },
-        {
-          "charger_id": 3,
-          "status": "occupied",
-          "charger_label": "CHARGER 3"
-        },
-        {
-          "charger_id": 4,
-          "status": "available",
-          "charger_label": "CHARGER 4"
-        },
-        {
-          "charger_id": 5,
-          "status": "available",
-          "charger_label": "CHARGER 5"
-        },
-        {
-          "charger_id": 6,
-          "status": "occupied",
-          "charger_label": "CHARGER 6"
-        },
-        {
-          "charger_id": 7,
-          "status": "available",
-          "charger_label": "CHARGER 7"
-        },
-        {
-          "charger_id": 8,
-          "status": "available",
-          "charger_label": "CHARGER 8"
-        }
-      ]
+  "_comment": "EV Stations demo - single consolidated charger-status feed for availability-app-v1.html. ONE shared 'chargers' array for the whole demo - edit chargers[].status here ('available' or 'occupied') and it updates every language and every player at once, so there is only ever one place to make a status change. The language shown is resolved by the app itself from the player's market_tag (DE/FR/NL selects that language) and display_language (EN overrides to English regardless of market) Player Variables - see 'translations' below for the four language variants of the surrounding text (kicker, the X-of-Y line, the word for 'charger'/'Ladepunkt'/'borne'/'laadpunt'). Do not add a market/station dimension back into 'chargers' - that was tried earlier and dropped on purpose.",
+  "updated_at": "2026-12-30T00:00:00Z",
+  "chargers": [
+    {
+      "charger_id": 1,
+      "status": "available"
     },
-    "LOCAL": {
-      "availability_display": "5 von 8 Ladepunkten frei",
-      "chargers": [
-        {
-          "charger_id": 1,
-          "status": "occupied",
-          "charger_label": "LADEPUNKT 1"
-        },
-        {
-          "charger_id": 2,
-          "status": "available",
-          "charger_label": "LADEPUNKT 2"
-        },
-        {
-          "charger_id": 3,
-          "status": "occupied",
-          "charger_label": "LADEPUNKT 3"
-        },
-        {
-          "charger_id": 4,
-          "status": "available",
-          "charger_label": "LADEPUNKT 4"
-        },
-        {
-          "charger_id": 5,
-          "status": "available",
-          "charger_label": "LADEPUNKT 5"
-        },
-        {
-          "charger_id": 6,
-          "status": "occupied",
-          "charger_label": "LADEPUNKT 6"
-        },
-        {
-          "charger_id": 7,
-          "status": "available",
-          "charger_label": "LADEPUNKT 7"
-        },
-        {
-          "charger_id": 8,
-          "status": "available",
-          "charger_label": "LADEPUNKT 8"
-        }
-      ]
+    {
+      "charger_id": 2,
+      "status": "available"
+    },
+    {
+      "charger_id": 3,
+      "status": "occupied"
+    },
+    {
+      "charger_id": 4,
+      "status": "available"
+    },
+    {
+      "charger_id": 5,
+      "status": "available"
+    },
+    {
+      "charger_id": 6,
+      "status": "occupied"
+    },
+    {
+      "charger_id": 7,
+      "status": "available"
+    },
+    {
+      "charger_id": 8,
+      "status": "available"
+    }
+  ],
+  "translations": {
+    "EN": {
+      "availability_template": "{available} of {total} chargers available",
+      "charger_label_prefix": "CHARGER"
+    },
+    "DE": {
+      "availability_template": "{available} von {total} Ladepunkten frei",
+      "charger_label_prefix": "LADEPUNKT"
+    },
+    "FR": {
+      "availability_template": "{available} bornes libres sur {total}",
+      "charger_label_prefix": "BORNE"
+    },
+    "NL": {
+      "availability_template": "{available} van {total} laadpunten vrij",
+      "charger_label_prefix": "LAADPUNT"
     }
   }
 }
