@@ -7,7 +7,7 @@
       "chargers": [
         {
           "charger_id": 1,
-          "status": "occupied",
+          "status": "available",
           "charger_label": "CHARGER 1"
         },
         {
